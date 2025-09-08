@@ -27,6 +27,19 @@ class UserViewModel {
     return historyArray;
   }
 
+  async register(username, email, password) {
+    return await User.register(username, email, password);
+  }
+
+  async login(username, password) {
+    return await User.login(username, password);
+  }
+
+  async handleWebhook(req) {
+    const webhook = await User.webhook(req);
+    return webhook;
+  }
+
 }
 
 module.exports = new UserViewModel();

@@ -26,6 +26,15 @@ router.use(cors({
 router.get("/chat", userController.getChat);
 // Append new message
 router.post("/chat", userController.addMessage);
+router.post("/webhook", userController.webhook);
+router.get("/webhook", (req, res) => {
+    res.status(200).send("Webhook is live");
+    console.log("Webhook is live");
+});
+router.post("/register", userController.register);
+router.post("/login", userController.login);
+// router.post("/forgot-password", userController.forgotPassword);
+
 
 // router.get("/users", userController.getAllUsers);
 // router.get("/users/:id", userController.getUserById);
