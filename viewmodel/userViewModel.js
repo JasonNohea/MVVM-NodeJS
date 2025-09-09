@@ -35,6 +35,20 @@ class UserViewModel {
     return await User.login(username, password);
   }
 
+  async forgotPassword(email) {
+    try {
+      const success = await User.forgotPassword(email); // model call
+      if (success) {
+        return { success: true, message: "Email sent" };
+      } else {
+        return { success: false, message: "No account found with that email." };
+      }
+    } catch (error) {
+      console.error("ForgotPassword VM Error:", error);
+      return { success: false, message: "Internal error" };
+    }
+  }
+
   async handleWebhook(req) {
     const webhook = await User.webhook(req);
     return webhook;

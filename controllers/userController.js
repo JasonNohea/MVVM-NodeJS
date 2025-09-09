@@ -54,6 +54,20 @@ class UserController {
     }
   }
 
+  async forgotPassword(req, res) {
+    try {
+      const { email } = req.body;
+      const result = await userViewModel.forgotPassword(email);
+      if (!result.success) {
+        return res.status(400).json({ status: "error", message: result.message });
+      }
+      res.json({ status: "success", message: "Password reset email sent!" });
+    } catch (err) {
+      console.error("Error forgotPassword:", err);
+      res.status(500).json({ status: "error", message: "Internal Server Error" });
+    }
+  }
+
   async webhook(req, res) {
     try {
       const response = await userViewModel.handleWebhook(req);

@@ -2,6 +2,7 @@ const db = require("../hellpers/service");
 const firestore = require("../firebase");
 const axios = require("axios");
 const bcrypt = require("bcrypt");
+const nodemailer = require("nodemailer");
 require('dotenv').config();
 
 class User {
@@ -68,6 +69,45 @@ class User {
     if (!isMatch) return null;
 
     return { id: user.id, username: user.username, email: user.email };
+  }
+
+  static async forgotPassword(email) {
+    // 1. Check if email exists
+    try {
+      const [rows] = await db.execute("SELECT * FROM users WHERE email = ?", [email]);
+      if (rows.length === 0) {
+        throw new Error("No account found with that email.");
+      }
+
+      // 2. Generate temporary password (or token)
+      const tempPassword = Math.random().toString(36).slice(-8);
+
+      // 3. Hash new password
+      const hashed = await bcrypt.hash(tempPassword, 10);
+      await db.execute("UPDATE users SET password = ? WHERE email = ?", [hashed, email]);
+
+      // 4. Setup transporter (Gmail SMTP as example)
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: {
+          user: process.env.GMAIL_USER, // your gmail
+          pass: process.env.GMAIL_PASS  // your app password
+        }
+      });
+
+      // 5. Send mail
+      await transporter.sendMail({
+        from: `"Chat App" <${process.env.EMAIL_USER}>`,
+        to: email,
+        subject: "Password Reset",
+        text: `Your temporary password is: ${tempPassword}`
+      });
+
+      return true;
+    } catch (error) {
+      console.error("ForgotPassword Error:", error);
+      return false;
+    }
   }
 
   static async webhook(req) {

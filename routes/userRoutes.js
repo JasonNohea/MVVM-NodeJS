@@ -33,7 +33,7 @@ router.get("/webhook", (req, res) => {
 });
 router.post("/register", userController.register);
 router.post("/login", userController.login);
-// router.post("/forgot-password", userController.forgotPassword);
+router.post("/forgot-password", userController.forgotPassword);
 
 
 // router.get("/users", userController.getAllUsers);

@@ -2,6 +2,7 @@ const express = require("express");
 const bodyParser = require("body-parser");
 const app = express();
 const userRoutes = require("./routes/userRoutes");
+require("dotenv").config();
 app.use(bodyParser.json()); // Middleware untuk parsing JSON
 
 
